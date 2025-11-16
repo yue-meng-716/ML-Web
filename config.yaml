@@ -1,0 +1,13 @@
+#全局参数配置
+data:       #测试集样本占20%
+  test_size: 0.2
+  # “固定随机结果的钥匙”，确保每次运行数据划分、模型训练的随机过程一致，方便复现结果
+  random_state: 45
+model:  #设置100个决策树同时决策
+  model_name: "random_forest"
+  n_estimators: 100
+  save_path: "./iris_model.pkl"
+logging:
+  log_file: "./logs/iris_classification.log"
+  log_level: "INFO"
+#注意对空格极其严格，tab键无效。看字体颜色是否正常

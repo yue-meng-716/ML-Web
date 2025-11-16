@@ -1,0 +1,23 @@
+# Python相关
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 模型文件（大文件，后续用DVC管理）
+models/
+*.pkl
+
+# 日志文件
+logs/
+
+# 数据文件（大文件，后续用DVC管理）
+data/
+
+# 虚拟环境
+venv/
+env/
+
+# 操作系统相关
+.DS_Store
+Thumbs.db

@@ -1,36 +1,43 @@
 import logging
 import os
+import logging
+import os
 from datetime import datetime  # 🔥 新增：导入时间戳模块
 
 from .config import load_config
 
-# 实例化
+# 实例化配置
 config = load_config()
 
 def setup_logger():
-    # 配置
+    # 1. 读取配置项
     log_file = config["logging"]["log_file"]
     log_level = config["logging"]["log_level"]
     
-    # 🔥 新增：生成时间戳（精确到秒，确保每次运行日志文件唯一）
+    # 2. 生成带时间戳的唯一日志文件名
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    # 🔥 新增：替换日志文件名，添加时间戳（例如：run_20251112_193025.log）
-    log_file = log_file.replace(".log", f"_{timestamp}.log")
+    log_file = log_file.replace(".log", f"_{timestamp}.log")  # 拼接时间戳
     
-    # 创建目录
-    print(f"日志文件路径：{os.path.abspath(log_file)}")  # 保留你的调试代码，路径会自动显示带时间戳的文件
-    os.makedirs(os.path.dirname(log_file), exist_ok=True)
+    # 3. 确保日志目录存在（避免写入失败）
+    log_dir = os.path.dirname(log_file)
+    os.makedirs(log_dir, exist_ok=True)
     
-    # 配置格式
+    # 4. 配置日志格式与输出方式
     logging.basicConfig(
-        level=getattr(logging, log_level),
+        level=getattr(logging, log_level.upper()),  # 转大写适配logging的级别常量（如INFO/DEBUG）
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
         handlers=[
-            logging.FileHandler(log_file, encoding='utf-8'),  # 保留你的编码配置
-            logging.StreamHandler()  # 保留控制台输出
+            logging.FileHandler(log_file, encoding='utf-8'),  # 写入日志文件（UTF-8编码）
+            logging.StreamHandler()  # 同时输出到控制台
         ]
     )
-    return logging.getLogger(__name__)
+    
+    # 5. 获取配置好的logger实例（此时logger已初始化）
+    logger = logging.getLogger(__name__)
+    # 输出日志文件路径（现在调用logger不会报错了）
+    logger.info(f"日志文件路径：{os.path.abspath(log_file)}")
+    
+    return logger
 
+# 初始化logger，供其他模块直接导入使用
 logger = setup_logger()
-

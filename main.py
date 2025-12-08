@@ -1,9 +1,9 @@
 from src.pipeline.training_pipeline import run_training_pipeline
 import os
-
+from src.utils.logger import logger
 # 1. 获取当前脚本（如 main.py）的绝对路径
 current_script_path = os.path.abspath(__file__)
-print("当前脚本绝对路径：", current_script_path)
+logger.info(f"当前脚本绝对路径：{current_script_path}")
 
 # 2. 推导 `iris_classification` 目录的路径
 # 👉 重点：根据 `current_script_path` 与 `iris_classification` 的层级关系，调整 `os.path.dirname` 的调用次数

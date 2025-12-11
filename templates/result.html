@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预测结果 - 鸢尾花分类预测系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区域优化：主标题加粗+主题蓝+大字号；副标题浅灰小字 -->
+        <header class="header">
+            <h1 class="result-header-h1"><i class="fas fa-chart-line module-icon"></i> 预测结果</h1>
+            <p class="result-subtitle">鸢尾花品种分类预测结果</p>
+        </header>
+
+        <main class="main-content">
+            <div class="result-section">
+                <div class="card result-card">
+                    <div class="result-header">
+                        <!-- 模块标题优化：加粗+大1号字；图标统一主题蓝 -->
+                        <h2 class="module-title"><i class="fas fa-seedling module-icon"></i> 预测结果</h2>
+                        <a href="{{ url_for('main.index') }}" class="btn btn-secondary btn-optimized">
+                            <i class="fas fa-arrow-left module-icon"></i> 返回首页
+                        </a>
+                    </div>
+                    
+                    <!-- 模块容器优化：浅背景+4px圆角 -->
+                    <div class="prediction-result module-container">
+                        <div class="prediction-icon">
+                            {% if "山鸢尾" in prediction %}
+                                <i class="fas fa-spa icon-setosa module-icon"></i>
+                            {% elif "变色鸢尾" in prediction %}
+                                <i class="fas fa-spa icon-versicolor module-icon"></i>
+                            {% else %}
+                                <i class="fas fa-spa icon-virginica module-icon"></i>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="prediction-details">
+                            <!-- 核心：山鸢尾品种名加粗+主题蓝+1px背景条 -->
+                            {% if "山鸢尾" in prediction %}
+                            <h3 class="prediction-title setosa species-name-highlight">{{ prediction }}</h3>
+                            {% elif "变色鸢尾" in prediction %}
+                            <h3 class="prediction-title versicolor">{{ prediction }}</h3>
+                            {% else %}
+                            <h3 class="prediction-title virginica">{{ prediction }}</h3>
+                            {% endif %}
+                            
+                            <!-- 核心：置信度数值加粗+深绿色 -->
+                            <div class="confidence-level">
+                                <div class="confidence-label">置信度:</div>
+                                <div class="confidence-value highlight-green">{{ confidence }}</div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: {{ confidence }};"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 模块容器优化：浅背景+4px圆角；标题优化 -->
+                    <div class="input-summary module-container">
+                        <h3 class="module-title"><i class="fas fa-list-alt module-icon"></i> 输入的特征值</h3>
+                        <div class="features-grid">
+                            <!-- 文字细节：特征值正文行高1.5 -->
+                            <div class="feature-item">
+                                <span class="feature-label">萼片长度:</span>
+                                <span class="feature-value">{{ sepal_length }} cm</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-label">萼片宽度:</span>
+                                <span class="feature-value">{{ sepal_width }} cm</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-label">花瓣长度:</span>
+                                <span class="feature-value">{{ petal_length }} cm</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-label">花瓣宽度:</span>
+                                <span class="feature-value">{{ petal_width }} cm</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 模块容器优化：浅背景+4px圆角；标题优化 -->
+                    <div class="probability-distribution module-container">
+                        <h3 class="module-title"><i class="fas fa-chart-pie module-icon"></i> 各类别概率分布</h3>
+                        <div class="probabilities-list">
+                            {% for species, prob in probabilities.items() %}
+                                <!-- 核心：0.0%条目加数据属性，便于CSS浅灰弱化 -->
+                                <div class="probability-item">
+                                    <div class="probability-label">{{ species }}</div>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" style="width: {{ prob }};"></div>
+                                    </div>
+                                    <div class="probability-value" data-prob="{{ prob }}">{{ prob }}</div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <!-- 按钮优化：4px圆角+hover颜色加深 -->
+                        <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-optimized">
+                            <i class="fas fa-plus module-icon"></i> 新的预测
+                        </a>
+                        <a href="{{ url_for('main.history') }}" class="btn btn-secondary btn-optimized">
+                            <i class="fas fa-history module-icon"></i> 查看历史
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 模块容器优化：浅背景+4px圆角；标题优化 -->
+                <div class="card info-card">
+                    <div class="species-info module-container">
+                        <h3 class="module-title"><i class="fas fa-lightbulb module-icon"></i> 鸢尾花种类说明</h3>
+                        <!-- 文字细节：种类说明正文行高1.5 -->
+                        <div class="species-item">
+                            <h4>山鸢尾 (Iris-setosa)</h4>
+                            <p>特征: 萼片和花瓣较短，主要分布在北美和亚洲。</p>
+                        </div>
+                        <div class="species-item">
+                            <h4>变色鸢尾 (Iris-versicolor)</h4>
+                            <p>特征: 中等大小，颜色多变，分布在北美湿地。</p>
+                        </div>
+                        <div class="species-item">
+                            <h4>维吉尼亚鸢尾 (Iris-virginica)</h4>
+                            <p>特征: 较大型，分布在北美东部沿海地区。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>预测已保存到数据库 &copy; {{ now.year }}</p>
+            <div class="footer-links">
+                <a href="{{ url_for('main.index') }}"><i class="fas fa-home module-icon"></i> 首页</a>
+                <a href="{{ url_for('main.about') }}"><i class="fas fa-info-circle module-icon"></i> 关于系统</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

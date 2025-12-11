@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于系统 - 鸢尾花分类预测系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-info-circle"></i> 关于系统</h1>
+            <p class="subtitle">鸢尾花分类预测系统介绍</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="about-header">
+                    <h2><i class="fas fa-seedling"></i> 系统概述</h2>
+                    <a href="{{ url_for('main.index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 返回首页
+                    </a>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-section">
+                        <h3><i class="fas fa-cogs"></i> 技术架构</h3>
+                        <p>本系统基于机器学习算法构建，采用随机森林分类模型对鸢尾花品种进行智能识别和分类。</p>
+                        <ul>
+                            <li><strong>前端</strong>: HTML5, CSS3, JavaScript</li>
+                            <li><strong>后端</strong>: Python Flask框架</li>
+                            <li><strong>机器学习</strong>: Scikit-learn库的RandomForestClassifier</li>
+                            <li><strong>数据库</strong>: PostgreSQL关系型数据库</li>
+                            <li><strong>部署</strong>: 本地开发环境，可扩展至生产环境</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3><i class="fas fa-project-diagram"></i> 系统功能</h3>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <h4>参数输入</h4>
+                                <p>提供直观的表单界面，用户可以输入鸢尾花的四个特征参数</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h4>智能预测</h4>
+                                <p>基于机器学习模型实时预测鸢尾花品种</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h4>数据存储</h4>
+                                <p>所有预测记录自动保存到数据库，便于追踪和分析</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h4>历史查询</h4>
+                                <p>提供历史预测记录查询功能，支持数据统计分析</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3><i class="fas fa-flask"></i> 机器学习模型</h3>
+                        <p>系统使用的随机森林模型经过以下步骤训练：</p>
+                        <ol>
+                            <li><strong>数据收集</strong>: 使用经典的鸢尾花数据集，包含150个样本</li>
+                            <li><strong>特征工程</strong>: 使用原始特征：萼片长度、萼片宽度、花瓣长度、花瓣宽度</li>
+                            <li><strong>模型训练</strong>: 采用100棵决策树构建随机森林模型</li>
+                            <li><strong>模型评估</strong>: 在测试集上达到高准确率（通常超过95%）</li>
+                            <li><strong>模型部署</strong>: 训练好的模型序列化保存，供Web应用调用</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3><i class="fas fa-iris"></i> 鸢尾花种类</h3>
+                        <div class="species-info">
+                            <div class="species-card">
+                                <div class="species-header setosa">
+                                    <i class="fas fa-spa"></i>
+                                    <h4>山鸢尾 (Iris-setosa)</h4>
+                                </div>
+                                <div class="species-body">
+                                    <p><strong>特征</strong>: 萼片和花瓣较短，花型较小</p>
+                                    <p><strong>分布</strong>: 北美和亚洲寒冷地区</p>
+                                </div>
+                            </div>
+                            <div class="species-card">
+                                <div class="species-header versicolor">
+                                    <i class="fas fa-spa"></i>
+                                    <h4>变色鸢尾 (Iris-versicolor)</h4>
+                                </div>
+                                <div class="species-body">
+                                    <p><strong>特征</strong>: 中等大小，颜色变化多样</p>
+                                    <p><strong>分布</strong>: 北美湿地和沼泽地区</p>
+                                </div>
+                            </div>
+                            <div class="species-card">
+                                <div class="species-header virginica">
+                                    <i class="fas fa-spa"></i>
+                                    <h4>维吉尼亚鸢尾 (Iris-virginica)</h4>
+                                </div>
+                                <div class="species-body">
+                                    <p><strong>特征</strong>: 较大型，花瓣宽阔</p>
+                                    <p><strong>分布</strong>: 北美东部沿海地区</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3><i class="fas fa-code-branch"></i> 系统优势</h3>
+                        <ul>
+                            <li><strong>高准确性</strong>: 基于成熟的机器学习算法，预测准确率高</li>
+                            <li><strong>易用性</strong>: 简洁直观的用户界面，无需专业知识即可使用</li>
+                            <li><strong>可扩展性</strong>: 模块化设计，便于功能扩展和系统维护</li>
+                            <li><strong>数据持久化</strong>: 完整的数据记录和存储机制</li>
+                            <li><strong>响应式设计</strong>: 适配各种设备屏幕尺寸</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="about-footer">
+                    <div class="version-info">
+                        <h4><i class="fas fa-code"></i> 版本信息</h4>
+                        <p><strong>当前版本</strong>: 1.0.0</p>
+                        <p><strong>最后更新</strong>: {{ now.strftime('%Y年%m月%d日') }}</p>
+                        <p><strong>开发语言</strong>: Python 3.8+</p>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h4><i class="fas fa-envelope"></i> 联系信息</h4>
+                        <p>如有任何问题或建议，请联系系统管理员</p>
+                        <p>本系统仅供学习和研究使用</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>鸢尾花分类预测系统 &copy; {{ now.year }} | 机器学习应用示例</p>
+            <div class="footer-links">
+                <a href="{{ url_for('main.index') }}"><i class="fas fa-home"></i> 首页</a>
+                <a href="{{ url_for('main.history') }}"><i class="fas fa-history"></i> 历史记录</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

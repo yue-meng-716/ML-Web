@@ -1,7 +1,7 @@
 import yaml
 import os
 
-def load_config(config_path: str = None) -> dict:
+def load_config(config_path: str = None) -> dict: # type: ignore
     """加载yaml配置文件（动态自动定位项目根目录的config.yaml）"""
     # 1. 若未传入路径，自动计算根目录下的config.yaml路径
     if config_path is None:

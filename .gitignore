@@ -17,7 +17,8 @@ data/
 # 虚拟环境
 venv/
 env/
-
+.env
+*.env
 # 操作系统相关
 .DS_Store
 Thumbs.db

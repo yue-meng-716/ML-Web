@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸢尾花分类预测系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区域优化：主标题加粗+主题蓝+大字号；副标题浅灰小字 -->
+        <header class="header">
+            <h1 class="index-header-h1"><i class="fas fa-seedling module-icon"></i> 鸢尾花分类预测系统</h1>
+            <p class="index-subtitle">输入鸢尾花的四个特征参数，预测其品种</p>
+        </header>
+
+        <main class="main-content">
+            <div class="form-section">
+                <div class="card">
+                    <!-- 图标优化：统一主题蓝线条图标 -->
+                    <h2 class="module-title"><i class="fas fa-edit module-icon"></i> 输入特征参数</h2>
+                    
+                    <!-- 显示Flash消息 -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div class="flash-messages">
+                                {% for category, message in messages %}
+                                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form action="{{ url_for('main.predict') }}" method="post" class="prediction-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <!-- 图标优化：主题蓝 -->
+                                <label for="sepal_length">
+                                    <i class="fas fa-ruler-vertical module-icon"></i> 萼片长度 (cm)
+                                </label>
+                                <!-- 输入框优化：3px圆角+聚焦主题蓝边框 -->
+                                <input type="number" id="sepal_length" name="sepal_length" 
+                                       step="0.1" min="4.0" max="8.0" value="5.1" required 
+                                       class="input-optimized">
+                                <!-- 范围提示优化：浅灰小字 -->
+                                <div class="hint hint-gray">范围: 4.0 - 8.0 cm</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="sepal_width">
+                                    <i class="fas fa-ruler-horizontal module-icon"></i> 萼片宽度 (cm)
+                                </label>
+                                <input type="number" id="sepal_width" name="sepal_width" 
+                                       step="0.1" min="2.0" max="4.5" value="3.5" required 
+                                       class="input-optimized">
+                                <div class="hint hint-gray">范围: 2.0 - 4.5 cm</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petal_length">
+                                    <i class="fas fa-leaf module-icon"></i> 花瓣长度 (cm)
+                                </label>
+                                <input type="number" id="petal_length" name="petal_length" 
+                                       step="0.1" min="1.0" max="7.0" value="1.4" required 
+                                       class="input-optimized">
+                                <div class="hint hint-gray">范围: 1.0 - 7.0 cm</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petal_width">
+                                    <i class="fas fa-leaf module-icon"></i> 花瓣宽度 (cm)
+                                </label>
+                                <input type="number" id="petal_width" name="petal_width" 
+                                       step="0.1" min="0.1" max="2.5" value="0.2" required 
+                                       class="input-optimized">
+                                <div class="hint hint-gray">范围: 0.1 - 2.5 cm</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <!-- 按钮优化：4px圆角+hover加深 -->
+                            <button type="submit" class="btn btn-primary btn-optimized">
+                                <i class="fas fa-magic module-icon"></i> 开始预测
+                            </button>
+                            <!-- 重置按钮优化：浅灰边框（区分主次） -->
+                            <button type="reset" class="btn btn-secondary btn-reset-optimized">
+                                <i class="fas fa-redo module-icon"></i> 重置
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div class="card">
+                    <h2 class="module-title"><i class="fas fa-history module-icon"></i> 最近预测记录</h2>
+                    {% if recent_predictions %}
+                        <div class="recent-predictions">
+                            {% for pred in recent_predictions %}
+                                <!-- 记录优化：底部浅灰分隔线 -->
+                                <div class="prediction-item prediction-item-line">
+                                    <div class="prediction-header">
+                                        <span class="prediction-id">#{{ pred.id }}</span>
+                                        <span class="prediction-time">{{ pred.created_at }}</span>
+                                    </div>
+                                    <div class="prediction-details">
+                                        <span class="prediction-result">{{ pred.prediction }}</span>
+                                        <!-- 置信度优化：主题蓝突出 -->
+                                        <span class="prediction-confidence highlight-blue">{{ "%.1f"|format(pred.confidence*100) }}%</span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-inbox module-icon"></i>
+                            <p>暂无预测记录</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card">
+                    <h2 class="module-title"><i class="fas fa-info-circle module-icon"></i> 鸢尾花特征说明</h2>
+                    <!-- 列表优化：自定义主题图标替代圆点 -->
+                    <ul class="feature-list feature-list-icon">
+                        <li><strong>萼片</strong>: 花朵外层的保护结构</li>
+                        <li><strong>花瓣</strong>: 花朵内层的彩色部分</li>
+                        <li><strong>典型范围</strong>:
+                            <!-- 子项优化：缩进+浅灰色 -->
+                            <ul class="feature-sublist">
+                                <li>萼片长度: 4.3 - 7.9 cm</li>
+                                <li>萼片宽度: 2.0 - 4.4 cm</li>
+                                <li>花瓣长度: 1.0 - 6.9 cm</li>
+                                <li>花瓣宽度: 0.1 - 2.5 cm</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>鸢尾花分类预测系统 &copy; 2024 | 基于随机森林模型</p>
+            <div class="footer-links">
+                <a href="{{ url_for('main.history') }}"><i class="fas fa-history module-icon"></i> 历史记录</a>
+                <a href="{{ url_for('main.about') }}"><i class="fas fa-question-circle module-icon"></i> 关于</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

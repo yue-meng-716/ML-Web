@@ -54,3 +54,4 @@ if __name__ == '__main__':
     
     # 运行应用（原代码不变）
     app.run(host='0.0.0.0', port=port, debug=debug_mode)
+app = create_app()

@@ -6,7 +6,7 @@ __pycache__/
 
 # 模型文件（大文件，后续用DVC管理）
 models/
-*.pkl
+
 
 # 日志文件
 logs/

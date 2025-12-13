@@ -6,7 +6,7 @@ data:       #测试集样本占20%
 model:  #设置100个决策树同时决策
   model_name: "random_forest"
   n_estimators: 100
-  save_path: "./iris_model.pkl"
+  save_path: "iris_model.pkl"
 logging:
   log_file: "./logs/iris_classification.log"
   log_level: "INFO"

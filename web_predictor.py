@@ -3,12 +3,19 @@ Web预测模块 - 专门为Web应用设计的预测功能
 """
 import joblib
 import numpy as np
+import os
 from src.utils.config import load_config
 from src.utils.logger import logger
 
 # 加载配置
 config = load_config()
-MODEL_SAVE_PATH = config["model"]["save_path"]
+# 修改为：
+relative_path = config["model"]["save_path"]
+if relative_path.startswith('./'):
+    relative_path = relative_path[2:]
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_SAVE_PATH = os.path.join(BASE_DIR, relative_path)
 
 # 鸢尾花种类映射
 FLOWER_NAMES = {
